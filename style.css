@@ -1,0 +1,133 @@
+/* ===== Reset ===== */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Navbar ===== */
+nav{
+    background-color: rgb(19, 15, 54);
+    width: 100%;
+    height: 10vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: x-large;
+    color: white;
+}
+
+/* ===== Main Layout ===== */
+.ticcontainer{
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* ===== Grid Container ===== */
+.container{
+    position: relative;              /* for win line */
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* ===== Each Box ===== */
+.tic{
+    border: 2px solid black;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tic:hover{
+    background-color: aqua;
+}
+
+/* ===== Remove Extra Borders ===== */
+.bl{ border-left: none; }
+.bt{ border-top: none; }
+.br{ border-right: none; }
+.bb{ border-bottom: none; }
+
+/* ===== Right Section (info, button, image) ===== */
+.desktop{
+    display: flex;
+    flex-direction: column;
+    padding: 12px 62px;
+    font-size: x-large;
+    gap: 12px;
+}
+
+.mobile{
+    display: flex;
+    flex-direction: column;      /* important for stability */
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    font-size: large;
+}
+
+/* ===== Info Text ===== */
+.info{
+    min-height: 32px;           /* prevents jumping */
+    text-align: center;
+}
+
+/* ===== Restart Button ===== */
+.restart{
+    width: 70px;
+    height: 35px;
+    border: 2px solid black;
+    border-radius: 10px;
+    background: white;
+}
+
+.restart:hover{
+    cursor: pointer;
+    background: lightgray;
+}
+
+/* ===== Result Image Area ===== */
+.result{
+    position: relative;
+    height: 170px;              /* reserve space */
+}
+
+.result img{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.5s ease-in-out;
+    width: 165px;
+}
+
+/* ===== Winning Line ===== */
+.line{
+    position: absolute;
+    height: 6px;
+    background: red;
+    width: 0;
+    transform-origin: left center;
+    transition: width 0.5s ease-in-out;
+}
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 614px) {
+    .ticcontainer{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .tic{
+        width: 80px;
+        height: 80px;
+        font-size: 1.5rem;
+    }
+}
